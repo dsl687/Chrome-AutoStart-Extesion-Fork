@@ -1,6 +1,6 @@
 {
-  "manifest_version": 4,
-  "minimum_chrome_version": "101'",
+  "manifest_version": 3,
+  "minimum_chrome_version": "100",
   "name": "Chrome AutoStart Extension Fork",
   "version": "6.2.0",
   "description": "Run Linux commands at ChromeOS startup.",
