@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate" translate="no">
+
+<head>
+  <meta charset='utf-8' />
+  <meta name="google" content="notranslate" />
+  <title>Chrome AutoStart Extension Fork</title>
+
+  <link rel="icon" href="/img/icon-192.png" />
+  <link rel="stylesheet" href="/css/stylesheet.css" />
+  <script src="/js/options_page.js" defer></script>
+
+  <style>
+    fieldset {
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    body {
+      box-sizing: border-box;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <fieldset>
+    <legend>Autostart options</legend>
+      <div class="horizontal-center">
+        <label class="switch">
+          <input type="checkbox" id="showNotification">
+          <span class="slider round"></span>
+        </label>
+        <label for="showNotification">Show notification when completed</label>
+      </div>
+      <div class="horizontal-center">
+        <label class="switch">
+          <input type="checkbox" id="autoClose">
+          <span class="slider round"></span>
+        </label>
+        <label for="autoClose">Close extension when completed</label>
+      </div>
+  </fieldset>
+  <div class="center btnList_full_width" style="padding-bottom: 10px;">
+    <button id="manageBtn">Manage autostart entries</button>
+    <button id="checkUpdateBtn">Check update</button>
+    <button id="aboutBtn">About Chrome AutoStart Extension Fork</button>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate" translate="no">
+
+<head>
+  <meta charset='utf-8' />
+  <meta name="google" content="notranslate" />
+  <title>Execution history</title>
+
+  <link rel="icon" href="/img/icon-192.png" />
+  <link rel="stylesheet" href="/css/stylesheet.css" />
+  <script src="/js/history.js" type="module" defer></script>
+
+  <style>
+    body {
+      min-width: 620px;
+      max-width: 1000px;
+      padding-bottom: 24px;
+    }
+
+    .page-header {
+      width: calc(100% - 32px);
+      max-width: 800px;
+      box-sizing: border-box;
+      justify-content: space-between;
+    }
+
+    .page-header .title-group {
+      flex: 1;
+    }
+
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: calc(100% - 32px);
+      max-width: 800px;
+      margin-bottom: 12px;
+    }
+
+    .summary-row .badge {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: calc(100% - 32px);
+      max-width: 800px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filters input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .filter-chip {
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      margin: 0;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--txt-on-accent);
+    }
+
+    .history-container {
+      width: calc(100% - 32px);
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .run {
+      background: var(--bg-subcolor);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .run:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .run.error {
+      border-left: 4px solid var(--red);
+    }
+
+    .run.success {
+      border-left: 4px solid var(--green);
+    }
+
+    .run.running {
+      border-left: 4px solid var(--yellow);
+    }
+
+    .run-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .run-head .run-number {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--txt-muted);
+      min-width: 34px;
+    }
+
+    .run-head .run-cmd {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .run-head .run-when {
+      font-size: 0.76rem;
+      color: var(--txt-muted);
+      white-space: nowrap;
+    }
+
+    .run-head .chevron {
+      color: var(--txt-muted);
+      font-size: 0.75rem;
+      transition: transform 0.15s ease;
+    }
+
+    .run.open .chevron {
+      transform: rotate(90deg);
+    }
+
+    .run-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .run.open .run-body {
+      display: block;
+      animation: fadeUp 0.15s ease-out;
+    }
+
+    .run-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .meta-box {
+      background: var(--bg-inset);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+    }
+
+    .meta-box .label {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--txt-muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .meta-box .value {
+      font-size: 0.84rem;
+      word-break: break-word;
+    }
+
+    .cmd-preview {
+      background: var(--bg-inset);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+      max-height: 160px;
+      overflow: auto;
+    }
+
+    .output-box,
+    .error-box {
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 240px;
+      overflow: auto;
+      margin-bottom: 10px;
+    }
+
+    .output-box {
+      background: var(--terminal-bg);
+      color: #e8eaf2;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .error-box {
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--txt-muted);
+      font-weight: 700;
+      margin: 4px 0 6px;
+    }
+
+    .run-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-header">
+    <div class="title-group">
+      <h1>Execution history</h1>
+      <span class="subtitle" id="historySubtitle">Last 100 executions</span>
+    </div>
+    <button id="clearBtn" class="btn-sm tone-danger">Clear history</button>
+  </div>
+
+  <div class="summary-row" id="summaryRow"></div>
+
+  <div class="filters">
+    <input type="text" id="searchBox" placeholder="Filter by command…" spellcheck="false" />
+    <button class="filter-chip active" data-filter="all">All</button>
+    <button class="filter-chip" data-filter="success">OK</button>
+    <button class="filter-chip" data-filter="error">Errors</button>
+  </div>
+
+  <div class="history-container" id="historyContainer"></div>
+</body>
+
+</html>

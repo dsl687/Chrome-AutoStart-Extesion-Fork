@@ -1,0 +1,298 @@
+@import url(button.css);
+@import url(switch.css);
+@import url(theme.css);
+
+html, body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  letter-spacing: 0.005em;
+}
+
+h1 {
+  font-size: 1.55rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin: 22px 0 14px;
+  color: var(--txt-color);
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+
+p {
+  color: var(--txt-muted);
+  margin: 6px 0;
+}
+
+/* ===== cabeçalho padrão das janelas ===== */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+
+.page-header img {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.page-header .title-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.page-header h1 {
+  margin: 0;
+  text-align: left;
+  font-size: 1.35rem;
+}
+
+.page-header .subtitle {
+  font-size: 0.8rem;
+  color: var(--txt-muted);
+  font-weight: 500;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: var(--txt-muted);
+  font-weight: 500;
+}
+
+/* ===== cartões (substituem fieldset) ===== */
+.card,
+fieldset {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 760px;
+  margin: 0 0 14px;
+  padding: 16px 18px 14px;
+  min-width: 0;
+  background-color: var(--bg-subcolor);
+  color: var(--txt-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+fieldset > legend,
+.card > .card-title {
+  display: block;
+  padding: 0 6px;
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+fieldset > * {
+  margin-bottom: 6px;
+}
+
+fieldset > *:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== inputs ===== */
+textarea, input[type="text"] {
+  background-color: var(--bg-inset);
+  color: var(--txt-color);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+textarea:focus, input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  background-color: var(--bg-subcolor);
+}
+
+input[type="text"]:disabled, textarea:disabled {
+  color: var(--txt-muted);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* ===== tabelas de detalhes ===== */
+tr > td {
+  white-space: pre;
+  padding-right: 10px;
+  min-width: 150px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+td:first-child {
+  color: var(--txt-muted);
+  font-size: 0.86rem;
+}
+
+.monospace {
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* ===== utilitários de layout ===== */
+.horizontal-center {
+  display: flex;
+  align-items: center;
+}
+
+.horizontal-center > * {
+  flex-shrink: 0;
+  margin: 8px 5px;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.center > * {
+  flex-shrink: 0;
+}
+
+.btnList_full_width, .btnList_full_width > button {
+  width: 100%;
+}
+
+/* ===== chips / badges ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.badge.success {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.badge.error {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.badge.warn {
+  background: var(--yellow-soft);
+  color: var(--yellow);
+}
+
+.badge.neutral {
+  background: var(--bg-hover);
+  color: var(--txt-muted);
+}
+
+.badge.crosh {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge.vmshell {
+  background: var(--accent-2-soft);
+  color: var(--accent-2);
+}
+
+.badge.devshell {
+  background: var(--yellow-soft);
+  color: var(--yellow);
+}
+
+.task-name {
+  font-weight: 700;
+  color: var(--txt-color);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-description, .task-modified {
+  color: var(--txt-muted);
+  font-size: 0.78rem;
+  margin-top: 3px;
+}
+
+.export-select-label {
+  color: var(--txt-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+
+/* texto de estado em estados vazios */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 16px;
+  color: var(--txt-muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.empty-state .emoji {
+  font-size: 1.6rem;
+  opacity: 0.8;
+}
+
+/* animação de entrada suave */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+  }
+}

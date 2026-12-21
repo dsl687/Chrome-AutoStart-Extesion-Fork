@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "100",
+  "name": "Chrome AutoStart Extension Fork",
+  "version": "5.2.0",
+  "description": "Run Linux commands at ChromeOS startup.",
+  "homepage_url": "https://github.com/dsl687/Chrome-AutoStart-Extesion-Fork",
+  "author": "Daninsk",
+  "icons": {
+    "192": "img/icon-192.png",
+    "512": "img/icon-512.png"
+  },
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "offline_enabled": true,
+  "options_page": "html/options_page.html",
+  "options_ui": {
+    "page": "html/options_page.html",
+    "open_in_tab": false
+  },
+  "permissions": [ "terminalPrivate", "storage", "notifications", "downloads" ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnNm/gtY0fuJzcX+Clu8UY2FTWnX4SRjjo/EvKppCZpbD/ZmnSdX/4rE5MJnhdF8seBtAYSlWP38oqvcK4iH0L1pfa7y6bjmBkxIuAlG4xkQgjOvgl33jbvJNvGrFxNGDcLUmKLhvnxIXoqMgPOX8RjV75i9scxQ4POYp84nzru0+CUWwMJqhPuhGKtWS/P0uLUmourvunqfduOI35PhxVWLJRnWDmEl0sSsfYHQhw9ibeFx7/f32U1yjnDeP6vkxfcAwSHXH/G2WGsnL+iTxvl9rwqqkT6CIvCj27KJ6tsPTBCgzQ2Xk3/RYJZbi4LbXKGmykc1HCcf9hOZZN++bVQIDAQAB"
+}
