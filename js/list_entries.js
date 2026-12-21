@@ -172,7 +172,7 @@ window.onload = async () => {
     card.querySelector('.container_name').innerText = entry.containerName || '';
     if (entry.type !== 'crosh') {
       card.querySelector('.user_name_tr').style.display = 'table-row';
-      card.querySelector('.user_name').innerText = entry.userName || '<default user>';
+      card.querySelector('.user_name').innerText = entry.userName || 'default user';
     }
     document.getElementById('entryList').appendChild(card);
   });
